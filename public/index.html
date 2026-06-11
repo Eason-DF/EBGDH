@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>🃏 斗地主 — 多人联机</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🃏</text></svg>">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/lobby.css">
+  <link rel="stylesheet" href="/css/room.css">
+  <link rel="stylesheet" href="/css/chat.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <h1 class="logo">🃏 斗地主</h1>
+    <div id="header-info">
+      <span id="room-code-display" class="hidden">房间: <strong></strong></span>
+      <span id="connection-status" class="status-dot connected" title="连接状态"></span>
+    </div>
+  </header>
+
+  <!-- Lobby Panel -->
+  <main id="lobby-panel" class="panel active">
+    <div class="lobby-container">
+      <div class="lobby-card">
+        <h2>创建房间</h2>
+        <p class="hint">创建一个新房间，邀请朋友加入</p>
+        <div class="form-group">
+          <label for="create-name">你的昵称</label>
+          <input type="text" id="create-name" placeholder="输入昵称" maxlength="12" autocomplete="off">
+        </div>
+        <button id="btn-create" class="btn btn-primary">创建房间</button>
+      </div>
+      <div class="lobby-divider"><span>或</span></div>
+      <div class="lobby-card">
+        <h2>加入房间</h2>
+        <p class="hint">输入房间码加入已有房间</p>
+        <div class="form-group">
+          <label for="join-name">你的昵称</label>
+          <input type="text" id="join-name" placeholder="输入昵称" maxlength="12" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="room-code-input">房间码</label>
+          <input type="text" id="room-code-input" placeholder="4位房间码" maxlength="4" autocomplete="off" style="text-transform:uppercase">
+        </div>
+        <button id="btn-join" class="btn btn-secondary">加入房间</button>
+      </div>
+    </div>
+    <div id="lobby-error" class="error-toast hidden"></div>
+  </main>
+
+  <!-- Room Panel -->
+  <main id="room-panel" class="panel">
+    <div class="room-header">
+      <h2>房间 <span id="room-code-title"></span></h2>
+      <span id="room-round" class="badge"></span>
+    </div>
+    <div class="table-container">
+      <div class="seats-grid">
+        <!-- Seats rendered by JS -->
+      </div>
+    </div>
+    <div class="room-controls">
+      <button id="btn-ready" class="btn btn-success">准备</button>
+      <button id="btn-start" class="btn btn-primary hidden">开始游戏</button>
+      <button id="btn-add-bot" class="btn btn-accent">🤖 添加机器人</button>
+      <button id="btn-leave-room" class="btn btn-outline">离开房间</button>
+    </div>
+    <div class="spectator-info hidden">
+      <span>👀 观战中</span>
+    </div>
+  </main>
+
+  <!-- Game Panel -->
+  <main id="game-panel" class="panel">
+    <div class="game-layout">
+      <!-- Opponents area (top) -->
+      <div class="opponents-row" id="opponents-row">
+        <!-- Seat 1 (Left opponent) -->
+        <div class="opponent-area" id="opponent-left">
+          <div class="player-tag">
+            <span class="player-name"></span>
+            <span class="player-role-badge"></span>
+            <span class="card-count-badge"></span>
+          </div>
+          <div class="opponent-cards" id="opp-cards-left"></div>
+        </div>
+        <!-- Seat 2 (Right opponent) -->
+        <div class="opponent-area" id="opponent-right">
+          <div class="player-tag">
+            <span class="player-name"></span>
+            <span class="player-role-badge"></span>
+            <span class="card-count-badge"></span>
+          </div>
+          <div class="opponent-cards" id="opp-cards-right"></div>
+        </div>
+      </div>
+
+      <!-- Table center (played cards) -->
+      <div class="table-center" id="table-center">
+        <div class="played-cards-row" id="played-cards-row">
+          <!-- Played cards shown here -->
+        </div>
+        <div class="trick-info" id="trick-info"></div>
+      </div>
+
+      <!-- My hand (bottom) -->
+      <div class="my-hand-container" id="my-hand-container">
+        <div class="my-info-bar">
+          <span class="my-role"></span>
+          <span class="turn-indicator"></span>
+        </div>
+        <div class="card-fan" id="card-fan">
+          <!-- Cards rendered here -->
+        </div>
+        <div class="action-buttons" id="action-buttons">
+          <button id="btn-play" class="btn btn-primary" disabled>出牌</button>
+          <button id="btn-pass" class="btn btn-outline" disabled>不出</button>
+          <span class="countdown-timer hidden" id="countdown-timer"></span>
+        </div>
+      </div>
+
+      <!-- Bidding overlay -->
+      <div class="bidding-overlay hidden" id="bidding-overlay">
+        <div class="bidding-dialog">
+          <h3>叫地主</h3>
+          <p id="bidding-prompt"></p>
+          <div class="bidding-buttons">
+            <button class="btn btn-outline bid-btn" data-bid="0">不叫</button>
+            <button class="btn btn-primary bid-btn" data-bid="1">1分</button>
+            <button class="btn btn-primary bid-btn" data-bid="2">2分</button>
+            <button class="btn btn-warning bid-btn" data-bid="3">3分</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Round end overlay -->
+    <div class="round-end-overlay hidden" id="round-end-overlay">
+      <div class="round-end-dialog">
+        <h2 id="round-end-title"></h2>
+        <div id="round-end-detail"></div>
+        <div id="round-end-scores"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Chat Sidebar -->
+  <aside id="chat-panel">
+    <div class="chat-toggle" id="chat-toggle">💬</div>
+    <div class="chat-body hidden" id="chat-body">
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="输入消息..." maxlength="200" autocomplete="off">
+        <button id="chat-send" class="btn btn-sm">发送</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

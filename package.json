@@ -1,0 +1,16 @@
+{
+  "name": "doudizhu-platform",
+  "version": "1.0.0",
+  "description": "斗地主多人联机卡牌游戏平台",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["doudizhu", "card-game", "multiplayer"],
+  "license": "MIT",
+  "dependencies": {
+    "socket.io": "^4.7.5",
+    "uuid": "^9.0.1"
+  }
+}

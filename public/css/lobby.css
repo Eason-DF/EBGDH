@@ -1,0 +1,68 @@
+/* ── Lobby Panel ──────────────────────────────────────── */
+#lobby-panel {
+  align-items: center;
+  justify-content: center;
+}
+
+.lobby-container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+}
+
+.lobby-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  width: 300px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.lobby-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.lobby-card .hint {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+
+.lobby-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+.lobby-divider span {
+  background: var(--bg);
+  padding: 8px 12px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+#lobby-error {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  max-width: 90vw;
+}
+
+@media (max-width: 768px) {
+  .lobby-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .lobby-card {
+    width: 90vw;
+    max-width: 340px;
+    padding: 24px 20px;
+  }
+}

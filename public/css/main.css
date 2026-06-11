@@ -1,0 +1,198 @@
+/* ── CSS Variables & Reset ─────────────────────────── */
+:root {
+  --bg: #1a1a2e;
+  --bg-card: #16213e;
+  --bg-dark: #0f3460;
+  --primary: #e94560;
+  --primary-hover: #ff6b81;
+  --secondary: #533483;
+  --success: #2ecc71;
+  --success-hover: #27ae60;
+  --warning: #f39c12;
+  --text: #eee;
+  --text-dim: #999;
+  --border: #2a2a4a;
+  --card-red: #e74c3c;
+  --card-black: #2c3e50;
+  --gold: #f1c40f;
+  --radius: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%; width: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+/* ── Header ────────────────────────────────────────── */
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.logo { font-size: 1.3rem; font-weight: 700; }
+
+#header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#room-code-display {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+#room-code-display strong {
+  color: var(--gold);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+.status-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.status-dot.disconnected { background: var(--primary); }
+
+/* ── Panels ────────────────────────────────────────── */
+.panel {
+  flex: 1;
+  display: none;
+  overflow: hidden;
+}
+.panel.active { display: flex; }
+
+/* ── Buttons ───────────────────────────────────────── */
+.btn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font);
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-secondary { background: var(--secondary); color: #fff; }
+.btn-secondary:hover:not(:disabled) { background: #6c3fa0; transform: translateY(-1px); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover:not(:disabled) { background: var(--success-hover); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--text); border: 2px solid var(--border); }
+.btn-outline:hover:not(:disabled) { border-color: var(--text-dim); }
+.btn-warning { background: var(--warning); color: #000; }
+.btn-hint { background: transparent; color: var(--text-dim); border: 1px solid var(--border); font-size: 0.9rem; padding: 8px 16px; }
+.btn-hint:hover:not(:disabled) { color: var(--gold); border-color: var(--gold); }
+.btn-accent { background: var(--success); color: #fff; }
+.btn-accent:hover:not(:disabled) { background: var(--success-hover); transform: translateY(-1px); }
+.btn-sm { padding: 6px 12px; font-size: 0.85rem; border-radius: 6px; }
+
+/* ── Forms ─────────────────────────────────────────── */
+.form-group {
+  margin-bottom: 12px;
+}
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: var(--font);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus { border-color: var(--primary); }
+
+/* ── Badge ─────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  background: var(--secondary);
+  color: #fff;
+}
+
+/* ── Toast ─────────────────────────────────────────── */
+#toast-container {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.9rem;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 2.5s forwards;
+  pointer-events: auto;
+  box-shadow: var(--shadow);
+}
+.toast.error { border-color: var(--primary); color: var(--primary); }
+.toast.success { border-color: var(--success); color: var(--success); }
+
+@keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { from { opacity: 1; } to { opacity: 0; } }
+
+/* ── Error Toast ───────────────────────────────────── */
+.error-toast {
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(233,69,96,0.15);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ── Shake Animation ──────────────────────────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-4px); }
+}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .btn { padding: 8px 16px; font-size: 0.9rem; }
+  .logo { font-size: 1.1rem; }
+}
